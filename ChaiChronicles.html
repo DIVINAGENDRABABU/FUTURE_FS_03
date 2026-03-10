@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Chai Chronicles — Hyderabad's Finest Teahouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Abril+Fatface&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #F5EDD8;
+    --chai: #C97A3A;
+    --deep: #1A1008;
+    --rust: #9B3A1A;
+    --gold: #D4A240;
+    --smoke: #F0E6CE;
+    --text: #2E1A08;
+    --muted: #7A5C3A;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(245,237,216,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,122,58,0.2);
+  }
+  .nav-logo {
+    font-family: 'Abril Fatface', serif;
+    font-size: 1.6rem;
+    color: var(--rust);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--chai); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted);
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rust); }
+  .nav-cta {
+    background: var(--rust); color: var(--cream) !important;
+    padding: 0.5rem 1.2rem; border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--chai) !important; color: var(--deep) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 5% 4rem 8%;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 0.8rem;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-eyebrow span {
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--chai);
+  }
+  .eyebrow-line { width: 40px; height: 1px; background: var(--chai); }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--deep);
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--rust);
+    display: block;
+  }
+  .hero-subtitle {
+    margin-top: 1.5rem;
+    font-size: 1.05rem; font-weight: 300; line-height: 1.8;
+    color: var(--muted); max-width: 420px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-actions {
+    margin-top: 2.5rem;
+    display: flex; gap: 1rem; align-items: center;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--rust); color: var(--cream);
+    padding: 0.9rem 2rem; border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--chai); transform: translateY(-1px); }
+  .btn-ghost {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--rust); }
+  .btn-ghost::after { content: '→'; font-size: 1rem; }
+
+  .hero-stats {
+    margin-top: 3.5rem;
+    display: flex; gap: 3rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat { display: flex; flex-direction: column; gap: 0.2rem; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--chai);
+  }
+  .stat-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .hero-right {
+    position: relative;
+    background: var(--deep);
+    overflow: hidden;
+    animation: fadeIn 1s ease both;
+  }
+  .hero-img-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(201,122,58,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 70%, rgba(155,58,26,0.2) 0%, transparent 50%),
+      var(--deep);
+  }
+  .hero-illustration {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cup-wrapper {
+    position: relative;
+    width: 260px; height: 300px;
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+  }
+  /* Steam */
+  .steam { position: absolute; bottom: 92%; left: 50%; transform: translateX(-50%); display: flex; gap: 14px; }
+  .steam-line {
+    width: 3px; border-radius: 10px;
+    background: linear-gradient(to top, rgba(245,237,216,0.6), transparent);
+    animation: steam 2.5s ease-in-out infinite;
+  }
+  .steam-line:nth-child(1) { height: 50px; animation-delay: 0s; }
+  .steam-line:nth-child(2) { height: 70px; animation-delay: 0.4s; }
+  .steam-line:nth-child(3) { height: 45px; animation-delay: 0.8s; }
+  @keyframes steam {
+    0% { opacity: 0; transform: translateY(0) scaleX(1); }
+    50% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-30px) scaleX(1.5); }
+  }
+  /* Cup SVG-like using CSS */
+  .cup-body {
+    position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%);
+    width: 160px; height: 130px;
+    background: linear-gradient(135deg, #C97A3A 0%, #9B3A1A 50%, #6B2010 100%);
+    clip-path: polygon(8% 0%, 92% 0%, 85% 100%, 15% 100%);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .cup-rim {
+    position: absolute; bottom: 190px; left: 50%; transform: translateX(-50%);
+    width: 180px; height: 22px;
+    background: linear-gradient(180deg, #D4A240, #C97A3A);
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .cup-liquid {
+    position: absolute; bottom: 200px; left: 50%; transform: translateX(-50%);
+    width: 160px; height: 20px;
+    background: radial-gradient(ellipse, #D4A240 0%, #C97A3A 60%, #9B3A1A 100%);
+    border-radius: 50%;
+  }
+  .cup-handle {
+    position: absolute; bottom: 110px; right: 30px;
+    width: 40px; height: 60px;
+    border: 14px solid #9B3A1A;
+    border-left: none;
+    border-radius: 0 30px 30px 0;
+  }
+  .cup-saucer {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    width: 200px; height: 18px;
+    background: linear-gradient(180deg, #D4A240, #9B3A1A);
+    border-radius: 50%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+  .cup-decoration {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  .spice-dots {
+    position: absolute;
+    width: 100%; height: 100%;
+  }
+  .spice-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(212,162,64,0.4);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.2); }
+  }
+
+  .hero-badge {
+    position: absolute; top: 10%; right: 8%;
+    width: 100px; height: 100px;
+    border: 2px solid rgba(212,162,64,0.5);
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    animation: spin 20s linear infinite;
+    color: var(--gold);
+  }
+  .hero-badge-text {
+    font-size: 0.55rem; letter-spacing: 0.15em; text-transform: uppercase;
+    text-align: center; line-height: 1.6;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .hero-scroll {
+    position: absolute; bottom: 10%; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(245,237,216,0.5); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .scroll-arrow {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(245,237,216,0.5), transparent);
+    animation: scrollBounce 1.5s ease-in-out infinite;
+  }
+  @keyframes scrollBounce {
+    0%,100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.7); }
+  }
+
+  /* ── MARQUEE STRIP ── */
+  .marquee-strip {
+    background: var(--rust); overflow: hidden;
+    padding: 0.8rem 0;
+    border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+  }
+  .marquee-track {
+    display: flex; gap: 4rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1rem; color: var(--cream);
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .marquee-item::after { content: '✦'; color: var(--gold); font-style: normal; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── ABOUT ── */
+  .section { padding: 7rem 8%; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: rgba(201,122,58,0.12); padding: 0.4rem 1rem;
+    border-left: 3px solid var(--chai); margin-bottom: 1.5rem;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--chai); font-weight: 500;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 700; line-height: 1.15;
+    color: var(--deep);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { color: var(--rust); font-style: italic; }
+
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+  }
+  .about-text p {
+    font-size: 1.05rem; line-height: 1.9; color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+  .about-features {
+    margin-top: 2rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+  }
+  .feature-card {
+    padding: 1.2rem; background: white;
+    border: 1px solid rgba(201,122,58,0.15);
+    border-top: 3px solid var(--chai);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .feature-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(201,122,58,0.15); }
+  .feature-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .feature-title { font-weight: 600; color: var(--deep); font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .feature-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+  .about-visual {
+    position: relative;
+  }
+  .about-img-main {
+    width: 100%; aspect-ratio: 4/5;
+    background: linear-gradient(135deg, var(--deep) 0%, #3D1E0A 50%, var(--rust) 100%);
+    position: relative; overflow: hidden;
+  }
+  .about-img-pattern {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent 0px, transparent 20px,
+      rgba(212,162,64,0.06) 20px, rgba(212,162,64,0.06) 21px
+    );
+  }
+  .about-img-text {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1rem;
+  }
+  .about-big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; font-weight: 900;
+    color: var(--gold); opacity: 0.8;
+  }
+  .about-big-label {
+    font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--cream); opacity: 0.7;
+  }
+  .about-img-secondary {
+    position: absolute; bottom: -20px; right: -20px;
+    width: 160px; height: 120px;
+    background: var(--chai);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 0.3rem;
+  }
+  .about-img-secondary .num {
+    font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--cream); font-weight: 700;
+  }
+  .about-img-secondary .lbl {
+    font-size: 0.65rem; color: var(--cream); opacity: 0.8; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+
+  /* ── MENU ── */
+  .menu-section { background: var(--deep); padding: 7rem 8%; }
+  .menu-section .section-tag { background: rgba(212,162,64,0.12); color: var(--gold); border-color: var(--gold); }
+  .menu-section .section-title { color: var(--cream); }
+  .menu-section .section-title em { color: var(--gold); }
+
+  .menu-tabs {
+    display: flex; gap: 0.5rem; margin-bottom: 3rem; flex-wrap: wrap;
+  }
+  .menu-tab {
+    padding: 0.6rem 1.5rem; background: transparent;
+    border: 1px solid rgba(245,237,216,0.2);
+    color: rgba(245,237,216,0.5);
+    font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .menu-tab:hover, .menu-tab.active {
+    background: var(--gold); border-color: var(--gold); color: var(--deep);
+  }
+
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: rgba(245,237,216,0.08);
+  }
+  .menu-card {
+    background: rgba(26,16,8,0.9);
+    padding: 2rem;
+    border: 1px solid rgba(245,237,216,0.06);
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .menu-card:hover { background: rgba(201,122,58,0.12); }
+  .menu-card-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 0.8rem;
+  }
+  .menu-card-name {
+    font-family: 'Playfair Display', serif; font-size: 1.1rem;
+    color: var(--cream); font-weight: 600; line-height: 1.3;
+  }
+  .menu-card-price {
+    font-family: 'Abril Fatface', serif; font-size: 1.1rem;
+    color: var(--gold); white-space: nowrap; margin-left: 1rem;
+  }
+  .menu-card-desc { font-size: 0.82rem; color: rgba(245,237,216,0.5); line-height: 1.7; }
+  .menu-card-tags { margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .menu-tag {
+    font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.2rem 0.6rem; border: 1px solid rgba(212,162,64,0.3);
+    color: rgba(212,162,64,0.7);
+  }
+  .menu-popular {
+    background: var(--rust); color: var(--cream); border: none;
+    font-size: 0.65rem; padding: 0.2rem 0.6rem;
+  }
+
+  /* ── EXPERIENCE ── */
+  .experience-section {
+    padding: 7rem 8%;
+    background: var(--smoke);
+  }
+  .experience-grid {
+    display: grid; grid-template-columns: 1fr 2fr;
+    gap: 5rem; align-items: start;
+  }
+  .exp-sticky { position: sticky; top: 100px; }
+  .testimonials { display: flex; flex-direction: column; gap: 2rem; }
+  .testimonial-card {
+    background: white; padding: 2rem;
+    border: 1px solid rgba(201,122,58,0.12);
+    position: relative;
+    transition: transform 0.2s;
+  }
+  .testimonial-card:hover { transform: translateX(6px); }
+  .testimonial-card::before {
+    content: '"';
+    position: absolute; top: -0.5rem; left: 1.5rem;
+    font-family: 'Playfair Display', serif; font-size: 4rem;
+    color: var(--chai); line-height: 1;
+  }
+  .testimonial-text { font-size: 0.95rem; line-height: 1.8; color: var(--muted); margin-bottom: 1.2rem; }
+  .testimonial-author { display: flex; align-items: center; gap: 0.8rem; }
+  .author-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--chai), var(--rust));
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cream); font-weight: 700; font-size: 0.85rem;
+  }
+  .author-name { font-weight: 600; font-size: 0.9rem; color: var(--deep); }
+  .author-title { font-size: 0.75rem; color: var(--muted); }
+  .stars { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.1em; margin-top: 0.2rem; }
+
+  /* ── GALLERY-LIKE OFFERINGS ── */
+  .offerings {
+    padding: 7rem 8%; background: white;
+  }
+  .offerings-intro {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+  .offerings-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1.5px;
+    background: var(--smoke);
+  }
+  .offering-item {
+    background: white; padding: 3rem 2.5rem;
+    border: 1px solid rgba(201,122,58,0.1);
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+  .offering-item:hover { background: rgba(201,122,58,0.05); }
+  .offering-item.featured {
+    grid-row: span 2;
+    background: var(--deep); color: var(--cream);
+    padding: 4rem 3rem;
+  }
+  .offering-item.featured:hover { background: #2D1A0C; }
+  .offering-num {
+    font-family: 'Abril Fatface', serif; font-size: 3rem;
+    color: rgba(201,122,58,0.2);
+    line-height: 1; margin-bottom: 1rem;
+  }
+  .offering-item.featured .offering-num { color: rgba(212,162,64,0.3); }
+  .offering-title {
+    font-family: 'Playfair Display', serif; font-size: 1.3rem;
+    color: var(--deep); font-weight: 700; margin-bottom: 0.8rem;
+  }
+  .offering-item.featured .offering-title { color: var(--cream); font-size: 1.8rem; }
+  .offering-desc { font-size: 0.85rem; line-height: 1.8; color: var(--muted); }
+  .offering-item.featured .offering-desc { color: rgba(245,237,216,0.6); font-size: 0.95rem; }
+  .offering-arrow {
+    margin-top: 1.5rem; color: var(--chai); font-size: 1.2rem;
+    display: block;
+    transition: transform 0.2s;
+  }
+  .offering-item:hover .offering-arrow { transform: translateX(5px); }
+  .offering-item.featured .offering-arrow { color: var(--gold); }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--deep); padding: 7rem 8%; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+  .contact-section .section-title { color: var(--cream); }
+  .contact-section .section-tag { color: var(--gold); border-color: var(--gold); background: rgba(212,162,64,0.1); }
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+  .contact-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+  .contact-icon {
+    width: 44px; height: 44px; flex-shrink: 0;
+    border: 1px solid rgba(212,162,64,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    color: var(--gold);
+  }
+  .contact-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,237,216,0.4); margin-bottom: 0.3rem; }
+  .contact-value { color: var(--cream); font-size: 0.95rem; line-height: 1.6; }
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 2rem; margin-top: 0.5rem; }
+  .hours-row { display: flex; justify-content: space-between; }
+  .hours-day { color: rgba(245,237,216,0.5); font-size: 0.8rem; }
+  .hours-time { color: var(--gold); font-size: 0.8rem; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(245,237,216,0.4); }
+  .form-input {
+    background: rgba(245,237,216,0.06); border: 1px solid rgba(245,237,216,0.12);
+    padding: 0.8rem 1rem; color: var(--cream);
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-input:focus { border-color: var(--gold); }
+  .form-input::placeholder { color: rgba(245,237,216,0.3); }
+  textarea.form-input { resize: vertical; min-height: 100px; }
+  .btn-submit {
+    background: var(--gold); color: var(--deep);
+    padding: 1rem 2.5rem; border: none;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; align-self: flex-start;
+    transition: background 0.2s, transform 0.2s;
+    margin-top: 0.5rem;
+  }
+  .btn-submit:hover { background: var(--chai); color: var(--cream); transform: translateY(-1px); }
+
+  /* ── MAP ── */
+  .map-section { height: 300px; background: var(--deep); overflow: hidden; position: relative; }
+  .map-placeholder {
+    width: 100%; height: 100%;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(212,162,64,0.04) 40px, rgba(212,162,64,0.04) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(212,162,64,0.04) 40px, rgba(212,162,64,0.04) 41px),
+      radial-gradient(ellipse at 50% 50%, rgba(201,122,58,0.1) 0%, transparent 70%),
+      var(--deep);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .map-pin {
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    animation: float 3s ease-in-out infinite;
+  }
+  .pin-dot {
+    width: 20px; height: 20px; background: var(--rust); border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 0 0 4px rgba(155,58,26,0.3);
+    animation: pingPulse 2s ease-in-out infinite;
+  }
+  @keyframes pingPulse {
+    0%,100% { box-shadow: 0 0 0 4px rgba(155,58,26,0.3); }
+    50% { box-shadow: 0 0 0 12px rgba(155,58,26,0.1); }
+  }
+  .pin-label {
+    background: var(--deep); border: 1px solid var(--gold);
+    padding: 0.4rem 1rem; color: var(--cream); font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .map-address {
+    position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+    background: rgba(26,16,8,0.9); border: 1px solid rgba(212,162,64,0.2);
+    padding: 0.6rem 1.5rem; color: rgba(245,237,216,0.7); font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0D0804; padding: 3rem 8%;
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    align-items: center; gap: 2rem;
+  }
+  .footer-logo {
+    font-family: 'Abril Fatface', serif; font-size: 1.4rem;
+    color: var(--gold);
+  }
+  .footer-logo span { color: var(--chai); }
+  .footer-tagline { font-size: 0.75rem; color: rgba(245,237,216,0.3); margin-top: 0.3rem; letter-spacing: 0.1em; }
+  .footer-links { display: flex; gap: 2rem; list-style: none; justify-content: center; }
+  .footer-links a { color: rgba(245,237,216,0.4); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-social { display: flex; gap: 1rem; justify-content: flex-end; }
+  .social-btn {
+    width: 36px; height: 36px; border: 1px solid rgba(245,237,216,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(245,237,216,0.4); font-size: 0.85rem;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-copy {
+    grid-column: 1 / -1; text-align: center;
+    color: rgba(245,237,216,0.2); font-size: 0.72rem; letter-spacing: 0.1em;
+    padding-top: 2rem; border-top: 1px solid rgba(245,237,216,0.05);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .about-grid, .experience-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .offerings-grid { grid-template-columns: 1fr; }
+    .offering-item.featured { grid-row: auto; }
+    footer { grid-template-columns: 1fr; text-align: center; }
+    .footer-social { justify-content: center; }
+    nav .nav-links { display: none; }
+    .menu-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Chai<span>Chronicles</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact" class="nav-cta">Visit Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-line"></span>
+      <span>Est. 2018 · Hyderabad, India</span>
+    </div>
+    <h1 class="hero-title">
+      Where Every<br/>Sip Tells
+      <em>A Story</em>
+    </h1>
+    <p class="hero-subtitle">
+      Handcrafted teas and freshly roasted coffee in the heart of Banjara Hills. A teahouse built on spice, warmth, and the art of slowing down.
+    </p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Explore Our Menu</a>
+      <a href="#about" class="btn-ghost">Our Story</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">47+</span>
+        <span class="stat-label">Tea Varieties</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">6 Yrs</span>
+        <span class="stat-label">In Business</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">4.9★</span>
+        <span class="stat-label">Rating</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-img-bg"></div>
+    <div class="hero-illustration">
+      <div class="cup-wrapper">
+        <div class="steam">
+          <div class="steam-line"></div>
+          <div class="steam-line"></div>
+          <div class="steam-line"></div>
+        </div>
+        <div class="cup-liquid"></div>
+        <div class="cup-rim"></div>
+        <div class="cup-body"></div>
+        <div class="cup-handle"></div>
+        <div class="cup-saucer"></div>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-text">Premium · Artisanal · Hyderabad</div>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-arrow"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">Masala Chai</span>
+    <span class="marquee-item">Kashmiri Kahwa</span>
+    <span class="marquee-item">Rose Darjeeling</span>
+    <span class="marquee-item">Cold Brew Coffee</span>
+    <span class="marquee-item">Matcha Latte</span>
+    <span class="marquee-item">Hyderabadi Irani Chai</span>
+    <span class="marquee-item">Filter Kaapi</span>
+    <span class="marquee-item">Masala Chai</span>
+    <span class="marquee-item">Kashmiri Kahwa</span>
+    <span class="marquee-item">Rose Darjeeling</span>
+    <span class="marquee-item">Cold Brew Coffee</span>
+    <span class="marquee-item">Matcha Latte</span>
+    <span class="marquee-item">Hyderabadi Irani Chai</span>
+    <span class="marquee-item">Filter Kaapi</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">Born from a <em>Love of Chai</em></h2>
+      <p>Chai Chronicles was born in 2018 in a small corner of Banjara Hills, Hyderabad — when Priya and Arjun Reddy traded their corporate careers to pursue their shared obsession: the perfect cup of chai.</p>
+      <p>Every blend is sourced directly from estates in Assam, Darjeeling, and the Nilgiris. Every spice is hand-ground. Every cup is a conversation starter. We don't do fast here. We do <em>memorable</em>.</p>
+      <div class="about-features">
+        <div class="feature-card">
+          <div class="feature-icon">🌿</div>
+          <div class="feature-title">100% Natural</div>
+          <div class="feature-desc">No artificial flavors. Every ingredient is whole, fresh, and traceable.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🫖</div>
+          <div class="feature-title">Handcrafted Daily</div>
+          <div class="feature-desc">Our masalas are freshly ground each morning. Always.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏡</div>
+          <div class="feature-title">Family Owned</div>
+          <div class="feature-desc">Every decision made with love, not a boardroom in sight.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">♻️</div>
+          <div class="feature-title">Eco-Conscious</div>
+          <div class="feature-desc">Compostable cups, zero plastic straws, direct farmer trade.</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-img-main">
+        <div class="about-img-pattern"></div>
+        <div class="about-img-text">
+          <div class="about-big-num">2018</div>
+          <div class="about-big-label">Founded with a dream</div>
+        </div>
+      </div>
+      <div class="about-img-secondary">
+        <span class="num">47+</span>
+        <span class="lbl">Blends Available</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-tag reveal">Our Menu</div>
+  <h2 class="section-title reveal">Crafted with <em>intention</em></h2>
+
+  <div class="menu-tabs reveal">
+    <button class="menu-tab active" onclick="filterMenu('all', this)">All</button>
+    <button class="menu-tab" onclick="filterMenu('chai', this)">Chai & Tea</button>
+    <button class="menu-tab" onclick="filterMenu('coffee', this)">Coffee</button>
+    <button class="menu-tab" onclick="filterMenu('food', this)">Bites</button>
+  </div>
+
+  <div class="menu-grid" id="menu-grid">
+    <div class="menu-card" data-cat="chai">
+      <div class="menu-card-header">
+        <div class="menu-card-name">Signature Masala Chai</div>
+        <div class="menu-card-price">₹80</div>
+      </div>
+      <div class="menu-card-desc">Our flagship. 7 spices, Assam CTC, full-cream milk. The one that started it all.</div>
+      <div class="menu-card-tags">
+        <span class="menu-tag menu-popular">⭐ Popular</span>
+        <span class="menu-tag">Spicy</span>
+        <span class="menu-tag">Warming</span>
+      </div>
+    </div>
+    <div class="menu-card" data-cat="chai">
+      <div class="menu-card-header">
+        <div class="menu-card-name">Kashmiri Kahwa</div>
+        <div class="menu-card-price">₹140</div>
+      </div>
+      <div class="menu-card-desc">Green tea with saffron, cardamom, cinnamon, and crushed almonds. A royal tradition.</div>
+      <div class="menu-card-tags">
+        <span class="menu-tag">Premium</span>
+        <span class="menu-tag">Delicate</span>
+      </div>
+    </div>
+    <div class="menu-card" data-cat="chai">
+      <div class="menu-card-header">
+        <div class="menu-card-name">Rose Darjeeling</div>
+        <div class="menu-card-price">₹120</div>
+      </div>
+      <div class="menu-card-desc">First flush Darjeeling with dried rose petals and a hint of cardamom. Floral and bright.</div>
+      <div class="menu-card-tags">
+        <span class="menu-tag">Floral</span>
+        <span class="menu-tag">Light</span>
+      </div>
+    </div>
+    <div class="menu-card" data-cat="coffee">
+      <div class="menu-card-header">
+        <div class="menu-card-name">Hyderabadi Filter Kaapi</div>
+        <div class="menu-card-price">₹90</div>
+      </div>
+      <div class="menu-card-desc">South Indian style drip coffee with chicory, frothy milk, served in traditional tumbler-davara.</div>
+      <div class="menu-card-tags">
+        <span class="menu-tag menu-popular">⭐ Popular</span>
+        <span class="menu-tag">Bold</span>
+      </div>
+    </div>
+    <div class="menu-card" data-cat="coffee">
+      <div class="menu-card-header">
+        <div class="menu-card-name">Cold Brew Tonic</div>
+        <div class="menu-card-price">₹160</div>
+      </div>
+      <div class="menu-card-desc">18-hour cold brew over sparkling tonic water and orange peel. Unexpectedly refreshing.</div>
+      <div class="menu-card-tags">
+        <span class="menu-tag">Cold</span>
+        <span class="menu-tag">Refreshing</span>
+      </div>
+    </div>
+    <div class="menu-card" data-cat="food">
+      <div class="menu-card-header">
+        <div class="menu-card-name">Bun Maska & Irani Chai</div>
+        <div class="menu-card-price">₹110</div>
+      </div>
+      <div class="menu-card-desc">Hyderabad's iconic combo. Buttered soft bun with the creamiest Irani chai you'll ever sip.</div>
+      <div class="menu-card-tags">
+        <span class="menu-tag menu-popular">⭐ Must Try</span>
+        <span class="menu-tag">Classic</span>
+      </div>
+    </div>
+    <div class="menu-card" data-cat="food">
+      <div class="menu-card-header">
+        <div class="menu-card-name">Osmania Biscuits</div>
+        <div class="menu-card-price">₹60</div>
+      </div>
+      <div class="menu-card-desc">The Hyderabadi legend. Semi-sweet, crumbly, perfect for dunking. We bake them fresh daily.</div>
+      <div class="menu-card-tags">
+        <span class="menu-tag">Bakery</span>
+        <span class="menu-tag">Hyderabadi</span>
+      </div>
+    </div>
+    <div class="menu-card" data-cat="chai">
+      <div class="menu-card-header">
+        <div class="menu-card-name">Matcha Ceremonial</div>
+        <div class="menu-card-price">₹180</div>
+      </div>
+      <div class="menu-card-desc">Grade A ceremonial matcha whisked to perfection. Earthy, umami, calming. For the purists.</div>
+      <div class="menu-card-tags">
+        <span class="menu-tag">Japanese</span>
+        <span class="menu-tag">Ceremonial</span>
+      </div>
+    </div>
+    <div class="menu-card" data-cat="food">
+      <div class="menu-card-header">
+        <div class="menu-card-name">Chai Spice Cake</div>
+        <div class="menu-card-price">₹120</div>
+      </div>
+      <div class="menu-card-desc">Masala chai-spiced cake with cardamom frosting. House-baked. Pairs with everything we serve.</div>
+      <div class="menu-card-tags">
+        <span class="menu-tag">Baked</span>
+        <span class="menu-tag">Sweet</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE / TESTIMONIALS -->
+<section class="experience-section" id="experience">
+  <div class="experience-grid">
+    <div class="exp-sticky reveal">
+      <div class="section-tag">What People Say</div>
+      <h2 class="section-title">Moments that <em>matter</em></h2>
+      <p style="color:var(--muted); font-size:0.95rem; line-height:1.8; margin-top:1rem;">
+        Over 2,000 five-star reviews and counting. But the ones we treasure most? The regulars who've been coming every morning for six years.
+      </p>
+      <div style="margin-top:2rem; padding:1.5rem; background:var(--chai); display:inline-block;">
+        <div style="font-family:'Playfair Display',serif; font-size:2.5rem; font-weight:900; color:var(--cream);">4.9</div>
+        <div style="color:rgba(245,237,216,0.8); font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase;">Average Rating</div>
+        <div style="color:var(--gold); font-size:1rem; margin-top:0.3rem;">★★★★★</div>
+      </div>
+    </div>
+    <div class="testimonials">
+      <div class="testimonial-card reveal">
+        <p class="testimonial-text">I've lived in five cities and tried hundreds of cafés. Chai Chronicles has the best masala chai I've ever had — full stop. The smell alone when you walk in is worth the trip to Hyderabad.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RK</div>
+          <div>
+            <div class="author-name">Rohan Kapoor</div>
+            <div class="author-title">Food Blogger · Delhi</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <p class="testimonial-text">My go-to WFH spot on Tuesdays. The ambiance is quiet, the WiFi is reliable, and the bun maska is heavenly. Priya always remembers my order. That kind of warmth is rare.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SV</div>
+          <div>
+            <div class="author-name">Swathi Varma</div>
+            <div class="author-title">UX Designer · Hyderabad</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <p class="testimonial-text">Came for the Kashmiri Kahwa after a friend's recommendation. Left having bought a tin of their house masala blend to take back to Singapore. Genuinely outstanding.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AN</div>
+          <div>
+            <div class="author-name">Ananya Nair</div>
+            <div class="author-title">Architect · Singapore</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERINGS/SERVICES -->
+<section class="offerings">
+  <div class="offerings-intro reveal">
+    <div>
+      <div class="section-tag">What We Offer</div>
+      <h2 class="section-title">Beyond the <em>cup</em></h2>
+    </div>
+    <a href="#contact" class="btn-ghost" style="font-size:0.8rem; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none; color:var(--muted); display:flex; align-items:center; gap:0.5rem;">
+      Make a Reservation <span>→</span>
+    </a>
+  </div>
+  <div class="offerings-grid reveal">
+    <div class="offering-item featured">
+      <div class="offering-num">01</div>
+      <div class="offering-title">Dine-In Experience</div>
+      <div class="offering-desc">Our 40-seat teahouse in Banjara Hills is designed for lingering. Exposed brick, warm lighting, curated playlists, and absolutely no rush. Open daily 7am – 10pm.</div>
+      <span class="offering-arrow">→</span>
+    </div>
+    <div class="offering-item">
+      <div class="offering-num">02</div>
+      <div class="offering-title">Tea Workshops</div>
+      <div class="offering-desc">Monthly hands-on sessions on brewing techniques, origin stories, and flavor pairing. ₹499/person.</div>
+      <span class="offering-arrow">→</span>
+    </div>
+    <div class="offering-item">
+      <div class="offering-num">03</div>
+      <div class="offering-title">Corporate Orders</div>
+      <div class="offering-desc">Bulk orders for offices, events, and gifting. Custom tins with your branding available.</div>
+      <span class="offering-arrow">→</span>
+    </div>
+    <div class="offering-item">
+      <div class="offering-num">04</div>
+      <div class="offering-title">Event Hosting</div>
+      <div class="offering-desc">Private bookings for small groups, kitty parties, and launch events. Up to 40 guests.</div>
+      <span class="offering-arrow">→</span>
+    </div>
+    <div class="offering-item">
+      <div class="offering-num">05</div>
+      <div class="offering-title">Online Store</div>
+      <div class="offering-desc">Our masala chai blends, loose leaf teas, and merchandise shipped pan-India.</div>
+      <span class="offering-arrow">→</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-grid">
+    <div>
+      <div class="section-tag reveal">Find Us</div>
+      <h2 class="section-title reveal">Come Say <em>Hello</em></h2>
+      <div class="contact-info">
+        <div class="contact-item reveal">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-value">12, Road No. 3, Banjara Hills<br/>Hyderabad, Telangana 500034</div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon">⏰</div>
+          <div>
+            <div class="contact-label">Hours</div>
+            <div class="hours-grid">
+              <div class="hours-row"><span class="hours-day">Mon – Fri</span><span class="hours-time">7:00 AM – 10:00 PM</span></div>
+              <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">7:00 AM – 11:00 PM</span></div>
+              <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">8:00 AM – 9:00 PM</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone & Email</div>
+            <div class="contact-value">+91 98765 43210<br/>hello@chaichronicles.in</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div style="font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(245,237,216,0.4); margin-bottom:1.2rem;">Send Us a Message</div>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-input" placeholder="Your Name"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input type="tel" class="form-input" placeholder="+91 00000 00000"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="you@example.com"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message or Reservation Request</label>
+          <textarea class="form-input" placeholder="Tell us what you're looking for — a table, a workshop, a corporate order..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="handleSubmit(this)">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-section">
+  <div class="map-placeholder">
+    <div class="map-pin">
+      <div class="pin-dot"></div>
+      <div class="pin-label">Chai Chronicles · Banjara Hills</div>
+    </div>
+  </div>
+  <div class="map-address">12, Road No. 3, Banjara Hills, Hyderabad, Telangana 500034</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Chai<span>Chronicles</span></div>
+    <div class="footer-tagline">Where every sip tells a story</div>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#about">Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-social">
+    <a href="#" class="social-btn">𝕏</a>
+    <a href="#" class="social-btn">IG</a>
+    <a href="#" class="social-btn">FB</a>
+    <a href="#" class="social-btn">YT</a>
+  </div>
+  <div class="footer-copy">© 2026 Chai Chronicles, Hyderabad. Built with love for local business.</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Menu filter
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = '';
+        card.style.animation = 'fadeUp 0.4s ease both';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Form submit
+  function handleSubmit(btn) {
+    const original = btn.textContent;
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '✓ Message Sent!';
+      btn.style.background = '#2E7D32';
+      btn.style.color = '#fff';
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.style.background = '';
+        btn.style.color = '';
+        btn.disabled = false;
+      }, 3000);
+    }, 1200);
+  }
+</script>
+</body>
+</html>
